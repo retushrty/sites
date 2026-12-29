@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#55263c" />
+    <title>Для тебя</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pangolin&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <video class="bg-video" autoplay muted loop playsinline aria-hidden="true">
+      <source src="sakura.webm" type="video/webm" />
+      <source
+        src="https://www.shutterstock.com/shutterstock/videos/3585336777/preview/stock-footage-sakura-blooming-on-a-sunny-day-alpha-transparent-background.webm"
+        type="video/webm"
+      />
+    </video>
+    <div class="overlay"></div>
+    <div class="content">
+      <div class="container">
+        <!-- ЭКРАН 1: Ввод пароля -->
+        <div id="startContent" class="start-content">
+          <h1 class="title">Для тебя</h1>
+          <p class="subtitle">Глава 1</p>
+          <p class="subtitle">Введи пароль, чтобы открыть:</p>
+          <input
+            type="password"
+            id="passwordInput"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            autocomplete="off"
+            enterkeyhint="go"
+            placeholder="••••"
+            maxlength="4"
+          />
+          <button id="openButton" class="btn" type="button">
+            <span class="btn_text">открыть ✦</span>
+          </button>
+          <div id="passwordMessage" class="message"></div>
+        </div>
+        <!-- ЭКРАН 2: Загадка с датой -->
+        <div id="newContent" class="new-content">
+          <p class="small-decoration">✦</p>
+          <h2 class="puzzle-title">А теперь вспомни...</h2>
+          <div class="decor-line"></div>
+          <p class="puzzle-text">
+            Есть один день, который для меня стал началом чего-то очень важного.
+          </p>
+          <p class="puzzle-text">Это был не день нашей первой встречи.</p>
+          <p class="puzzle-text">И не день нашего первого поцелуя.</p>
+
+          <p class="puzzle-question">В какой день я впервые тебе написал?</p>
+
+          <input
+            type="text"
+            id="dateInput"
+            placeholder="например, 3 марта"
+            autocomplete="off"
+            autocapitalize="none"
+            enterkeyhint="go"
+            class="date-input"
+          />
+          <button id="checkDateButton" class="check-button" type="button">вспомнить</button>
+          <div id="dateMessage" class="date-message"></div>
+        </div>
+
+        <!-- ЭКРАН 3: Переход ко второй главе -->
+        <div id="telegramContent" class="telegram-content">
+          <div class="telegram-icon">♡</div>
+          <h2>Ты вспомнила</h2>
+          <div class="decor-line"></div>
+          <p class="together" id="together" hidden></p>
+          <p>Этот день стал одной из первых страниц нашей истории.</p>
+          <p>А теперь открой следующую главу — в ней спрятано ещё кое-что для тебя.</p>
+          <a class="btn-link" href="../site2/index.html">открыть главу 2 ♡</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

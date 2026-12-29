@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#55263c">
+  <title>Следующий уровень ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pangolin&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=final-letter">
+</head>
+<body>
+  <video class="bg-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="https://www.shutterstock.com/shutterstock/videos/3585336777/preview/stock-footage-sakura-blooming-on-a-sunny-day-alpha-transparent-background.webm" type="video/webm">
+  </video>
+  <div class="overlay" aria-hidden="true"></div>
+
+  <main class="content">
+    <div class="container">
+      <div class="top-decoration" aria-hidden="true">✦</div>
+      <p class="chapter">Глава 2</p>
+      <h1 class="title">Хорошо...</h1>
+      <p class="subtitle">Ты нашла следующий уровень.</p>
+
+      <div class="progress" id="progress" aria-label="Прогресс викторины">
+        <span class="progress-dot active"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+      </div>
+
+      <section class="quiz" id="quiz">
+        <div class="question-number" id="questionNumber">Вопрос 1 из 5</div>
+        <h2 class="question" id="question">Как всё-таки получилось, что мы начали общаться?</h2>
+        <div class="answers" id="answers"></div>
+        <div class="answer-message" id="answerMessage" aria-live="polite"></div>
+      </section>
+
+      <section class="letters-section" id="lettersSection">
+        <h3>Твои найденные буквы</h3>
+        <div class="letters" id="letters"></div>
+        <p class="letters-hint">Они явно хотят тебе что-то сказать...</p>
+      </section>
+
+      <section class="word-section" id="wordSection">
+        <div class="small-decoration" aria-hidden="true">♡</div>
+        <h2>Кажется, осталось собрать их вместе.</h2>
+        <p>Перетащи буквы пальцем или мышкой,<br class="desktop-break"> чтобы получилось слово.</p>
+        <p class="word-tip">Можно просто коснуться двух букв — они поменяются местами.</p>
+        <div class="drag-word" id="dragWord" aria-label="Перетащи буквы, чтобы собрать слово"></div>
+        <button class="check-button" id="checkWordButton" type="button">проверить порядок</button>
+        <div class="word-message" id="wordMessage" aria-live="polite"></div>
+      </section>
+
+      <section class="success-section" id="successSection">
+        <div class="heart" aria-hidden="true">❤️</div>
+        <h2>Ты справилась.</h2>
+        <p>Я очень рад, что наша история есть.</p>
+        <p class="final-text">Этот маленький квест я собрал для тебя ♡</p>
+        <div class="final-line"></div>
+        <p class="continue-text">Я тебя очень люблю.</p>
+        <button class="check-button" id="reopenLetter" type="button" hidden>перечитать письмо ♡</button>
+      </section>
+    </div>
+  </main>
+
+  <section class="story-overlay is-active" id="storyOverlay" aria-modal="true" role="dialog" aria-labelledby="storyTitle">
+    <div class="story-backdrop" aria-hidden="true"></div>
+    <div class="story-scene" id="storyScene">
+      <div class="story-cat-stage" id="storyCatStage" aria-hidden="true"></div>
+      <div class="story-card">
+        <p class="story-eyebrow" id="storyEyebrow">МАЛЕНЬКОЕ ПРИКЛЮЧЕНИЕ</p>
+        <h2 id="storyTitle">Ну что, готова?</h2>
+        <p class="story-copy" id="storyCopy">Мяу! Я приготовил для тебя испытание: пять вопросов о нашей истории и одно секретное слово. Уверена, что справишься? Тогда начнём!</p>
+        <div class="story-letter" id="storyLetter" hidden></div>
+          <button class="story-next" id="storyNext" type="button">Начнём ❤️</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="pixel-cat-widget" id="pixelCatWidget" aria-label="Загадочный котик">
+    <div class="pixel-cat-bubble" id="pixelCatBubble" role="status" aria-live="polite" hidden>
+      <button class="pixel-cat-bubble-close" id="pixelCatBubbleClose" type="button" aria-label="Закрыть реплику">×</button>
+      <p id="pixelCatLine"></p>
+    </div>
+    <button class="pixel-cat-button" id="pixelCatButton" hidden type="button" aria-label="Погладить розового пиксельного котика" aria-expanded="false">
+      <span class="pixel-cat-sparkle sparkle-one" aria-hidden="true">✦</span>
+      <svg class="pixel-cat-sprite" viewBox="0 0 16 16" role="img" aria-label="Розовый пиксельный котик" shape-rendering="crispEdges">
+        <rect x="3" y="2" width="3" height="1" fill="#ffb9d5"/><rect x="10" y="2" width="3" height="1" fill="#ffb9d5"/>
+        <rect x="2" y="3" width="4" height="1" fill="#ffb9d5"/><rect x="10" y="3" width="4" height="1" fill="#ffb9d5"/>
+        <rect x="2" y="4" width="12" height="6" fill="#ffb9d5"/><rect x="3" y="3" width="2" height="3" fill="#ff8fbd"/><rect x="11" y="3" width="2" height="3" fill="#ff8fbd"/>
+        <rect x="4" y="5" width="2" height="2" fill="#7b3459"/><rect x="10" y="5" width="2" height="2" fill="#7b3459"/><rect x="5" y="5" width="1" height="1" fill="#fff0f7"/><rect x="11" y="5" width="1" height="1" fill="#fff0f7"/>
+        <rect x="7" y="7" width="2" height="1" fill="#d75e91"/><rect x="6" y="8" width="1" height="1" fill="#d75e91"/><rect x="9" y="8" width="1" height="1" fill="#d75e91"/>
+        <rect x="1" y="7" width="2" height="2" fill="#ffb9d5"/><rect x="13" y="7" width="2" height="2" fill="#ffb9d5"/>
+        <rect x="3" y="10" width="10" height="3" fill="#ff9fc7"/><rect x="4" y="12" width="3" height="2" fill="#ffd4e6"/><rect x="9" y="12" width="3" height="2" fill="#ffd4e6"/>
+        <rect x="13" y="11" width="2" height="1" fill="#ffb9d5"/><rect x="14" y="10" width="1" height="1" fill="#ffb9d5"/>
+        <rect x="7" y="10" width="2" height="2" fill="#fff0f7"/><rect x="7" y="10" width="1" height="1" fill="#ff6da8"/>
+      </svg>
+      <span class="pixel-cat-sparkle sparkle-two" aria-hidden="true">♥</span>
+      <span class="pixel-cat-label">мяу?</span>
+    </button>
+    <button class="pixel-cat-collection-toggle" id="pixelCatCollectionOpen" type="button" aria-expanded="false"><span aria-hidden="true">♡</span> Коллекция <b id="pixelCatCount">0/5</b></button>
+    <section class="pixel-cat-collection" id="pixelCatCollection" aria-labelledby="pixelCatCollectionTitle" hidden>
+      <div class="pixel-cat-collection-head"><div><p class="pixel-cat-eyebrow">СЕКРЕТНЫЙ АРХИВ</p><h2 id="pixelCatCollectionTitle">Мысли котика</h2></div><button id="pixelCatCollectionClose" type="button" aria-label="Закрыть коллекцию">×</button></div>
+      <div class="pixel-cat-meter"><span id="pixelCatMeterFill"></span></div><p class="pixel-cat-progress" id="pixelCatProgress">Найдено 0 из 5 реплик</p>
+      <ol class="pixel-cat-lines" id="pixelCatLines"></ol>
+      <label class="pixel-cat-sound"><input type="checkbox" id="pixelCatSound" checked> «мяу» и вибрация при касании котика</label>
+      <form class="pixel-cat-code" id="pixelCatCodeForm" autocomplete="off"><input id="pixelCatCodeInput" type="text" placeholder="секретный код" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Секретный код"><button type="submit">ок</button></form><p class="pixel-cat-code-msg" id="pixelCatCodeMsg" aria-live="polite"></p>
+      <div class="pixel-cat-bonus" id="pixelCatBonus" hidden></div>
+      <p class="pixel-cat-footnote">Не все секреты спрятаны на самой странице… ♡</p>
+    </section>
+  </aside>
+
+  <!-- Если ты добралась до исходного кода: привет, внимательная булочка. ♥
+       Первая подсказка: иногда самый тихий наблюдатель знает, где спрятано продолжение.
+       Секретный код для внимательных: PINKPAWS — ты заслужила виртуальную лапку. -->
+
+  <script src="script.js?v=final-letter"></script>
+</body>
+</html>
